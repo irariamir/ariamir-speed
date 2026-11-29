@@ -50,7 +50,12 @@
 
 ## نصب
 
+<p align="center">
+  <img src="docs/install.gif" alt="آموزش نصب آریامیر اسپید به‌صورت گام‌به‌گام" width="720">
+</p>
+
 > این افزونه هنوز در کروم‌وب‌استور منتشر نشده است؛ تا آن زمان با «Load unpacked» نصب می‌شود. حدود دو دقیقه زمان می‌برد.
+> ویدیوی کامل با کیفیت اصلی: [`docs/install.mp4`](docs/install.mp4)
 
 ۱. آخرین نسخه را از [**صفحهٔ Releases**](https://github.com/irariamir/ariamir-speed/releases/latest) دانلود و در یک پوشهٔ **ثابت و جدید** اکسترکت کنید (مثلاً `ariamir-speed`).
 
