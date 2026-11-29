@@ -120,7 +120,7 @@ $("#clearMemory").addEventListener("click", () => {
 
 /* ---------- بازنشانی همه ---------- */
 $("#resetAll").addEventListener("click", () => {
-  const ok = window.confirm("همهٔ تنظیمات به پیش‌فرض برمی‌گردد و حافظهٔ سرعت پاک می‌شود. ادامه می‌دهی؟");
+  const ok = window.confirm("همهٔ تنظیمات به پیش‌فرض برمی‌گردد و حافظهٔ سرعت پاک می‌شود. ادامه می‌دهید؟");
   if (!ok) return;
   chrome.storage.local.set({ ...DEFAULTS }, () => {
     paintDefaultSpeed(DEFAULTS.defaultSpeed);
