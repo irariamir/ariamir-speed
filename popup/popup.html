@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=380, initial-scale=1">
+<title>ARIAMIR Speed</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<header class="pop-top">
+  <div class="pop-brand">
+    <img class="pop-mark" src="../icons/mark-dark.png" alt="نشان آریامیر">
+    <div class="pop-titles">
+      <b>ARIAMIR <span>SPEED</span></b>
+      <small>سرعت فراتر از حد یوتیوب — تا ۵×</small>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="تم: تیره / روشن / سیستم" aria-label="تغییر تم">◐</button>
+  </div>
+</header>
+
+<main class="pop-main">
+
+  <!-- کارت سرعت فعلی -->
+  <section class="speed-card" id="speedCard">
+    <div class="speed-meta">
+      <span class="label">سرعت فعلی ویدیو</span>
+      <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+    </div>
+    <div class="speed-value" dir="ltr"><span id="speedValue">—</span></div>
+    <p class="speed-hint" id="speedHint">در حال خواندن وضعیت ویدیو…</p>
+  </section>
+
+  <!-- انتخاب سریع سرعت -->
+  <section class="quick">
+    <span class="label">انتخاب سریع</span>
+    <div class="chips" id="chips" dir="ltr"><!-- پر می‌شود با popup.js --></div>
+  </section>
+
+  <!-- کلیدها -->
+  <section class="switches">
+    <label class="switch-row">
+      <span class="switch-text">
+        <b>فعال‌سازی</b>
+        <small>کنترل سرعت آریامیر روی یوتیوب</small>
+      </span>
+      <input type="checkbox" id="swEnabled" class="switch">
+    </label>
+    <label class="switch-row">
+      <span class="switch-text">
+        <b>دکمه داخل پلیر</b>
+        <small>نمایش دکمه سرعت کنار دکمهٔ تنظیمات پلیر</small>
+      </span>
+      <input type="checkbox" id="swPlayerButton" class="switch">
+    </label>
+    <label class="switch-row">
+      <span class="switch-text">
+        <b>یادآوری سرعتِ هر ویدیو</b>
+        <small>برای هر ویدیو، آخرین سرعت انتخابی‌ات حفظ می‌شود</small>
+      </span>
+      <input type="checkbox" id="swRemember" class="switch">
+    </label>
+  </section>
+
+</main>
+
+<footer class="pop-foot">
+  <button class="btn btn-ghost" id="openOptions" type="button">تنظیمات کامل</button>
+  <div class="foot-meta">
+    <span>نسخهٔ ۱٫۵٫۰ · <span class="en">Amir Seyedi · ARIAMIR</span></span>
+    <small><a class="foot-link" href="https://ariamir.ct.ws" target="_blank" rel="noopener">ariamir.ct.ws</a> · <a class="foot-link" href="https://t.me/ARIAMIR451" target="_blank" rel="noopener">@ARIAMIR451</a></small>
+  </div>
+</footer>
+
+<script src="popup.js"></script>
+</body>
+</html>

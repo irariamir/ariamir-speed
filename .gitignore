@@ -1,0 +1,21 @@
+# Dependencies (this project has none — keep it that way)
+node_modules/
+
+# Build / packaging artifacts
+*.zip
+*.crx
+*.pem
+dist/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log

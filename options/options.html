@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>ARIAMIR Speed — تنظیمات</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <img id="brandMark" src="../icons/mark-dark.png" alt="نشان آریامیر">
+      <span class="wordmark">ARIAMIR <b>SPEED</b></span>
+    </div>
+    <nav class="top-nav" aria-label="بخش‌ها">
+      <a href="#sec-speed">سرعت</a>
+      <a href="#sec-player">پلیر</a>
+      <a href="#sec-memory">حافظه</a>
+      <a href="#sec-about">درباره</a>
+    </nav>
+    <button class="iconbtn" id="themeBtn" title="تم: تیره / روشن / سیستم" aria-label="تغییر تم">◐</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow"><span class="dot"></span> ARIAMIR SPEED · AMIR SEYEDI · ARIAMIR</div>
+    <h1>سرعت فراتر از حد یوتیوب.</h1>
+    <p class="lead">یوتیوب در منوی خودش تا ۲× می‌رود؛ آریامیر اسپید ویدیو را تا <b>۵×</b> پخش می‌کند — ۲٫۵، ۳، ۳٫۵، ۴ و ۵. رایگان، بدون ثبت‌نام، بدون ارسال حتی یک بایت از داده‌ات.</p>
+    <div class="chips-hero" dir="ltr" aria-hidden="true">
+      <span>2.5×</span><span>3×</span><span>3.5×</span><span>4×</span><span>5×</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap sections">
+
+  <!-- ۱ · سرعت پیش‌فرض -->
+  <section class="card" id="sec-speed">
+    <div class="card-head">
+      <span class="num">۰۱</span>
+      <div>
+        <h2>سرعت پیش‌فرض ویدیوهای جدید</h2>
+        <p class="card-sub">روی هر ویدیوی تازه‌ای که باز می‌کنی اعمال می‌شود.</p>
+      </div>
+    </div>
+
+    <label class="switch-row">
+      <span class="switch-text">
+        <b>اعمال خودکار روی هر ویدیو</b>
+        <small>اگر خاموش باشد، ویدیوها با سرعت ۱× باز می‌شوند و فقط وقتی خودت تغییر می‌دهی سرعت عوض می‌شود.</small>
+      </span>
+      <input type="checkbox" id="swApplyDefault" class="switch">
+    </label>
+
+    <div class="field">
+      <span class="field-label">سرعت پیش‌فرض</span>
+      <div class="chips" id="defaultSpeedChips" dir="ltr"><!-- options.js --></div>
+      <span class="field-note">پیشنهاد: ۲× یا ۳× برای ویدیوهای آموزشی طولانی.</span>
+    </div>
+  </section>
+
+  <!-- ۲ · دکمه و پلیر -->
+  <section class="card" id="sec-player">
+    <div class="card-head">
+      <span class="num">۰۲</span>
+      <div>
+        <h2>دکمه داخل پلیر و کلیدها</h2>
+        <p class="card-sub">دسترسی سریع، بدون باز کردن منو.</p>
+      </div>
+    </div>
+
+    <label class="switch-row">
+      <span class="switch-text">
+        <b>فعال‌سازی ARIAMIR Speed</b>
+        <small>با خاموش‌کردن، سرعت پخش به ۱× برمی‌گردد و دکمه و پنل از پلیر حذف می‌شوند.</small>
+      </span>
+      <input type="checkbox" id="swEnabled" class="switch">
+    </label>
+
+    <label class="switch-row">
+      <span class="switch-text">
+        <b>دکمه سرعت داخل پلیر</b>
+        <small>کنار دکمهٔ تنظیمات (⚙) نوار پخش یوتیوب قرار می‌گیرد و سرعت فعلی را نشان می‌دهد.</small>
+      </span>
+      <input type="checkbox" id="swPlayerButton" class="switch">
+    </label>
+
+    <label class="switch-row">
+      <span class="switch-text">
+        <b>یادآوری سرعتِ هر ویدیو</b>
+        <small>سرعت انتخابی‌ات برای هر ویدیو جدا ذخیره می‌شود و دفعه‌ی بعد همان اعمال می‌شود.</small>
+      </span>
+      <input type="checkbox" id="swRemember" class="switch">
+    </label>
+
+    <div class="shortcuts">
+      <span class="field-label">کلیدهای میانبر (روی صفحه ویدیو)</span>
+      <ul class="kbd-list">
+        <li><kbd>Alt</kbd> + <kbd>→</kbd><span>سرعت بعدی (سریع‌تر)</span></li>
+        <li><kbd>Alt</kbd> + <kbd>←</kbd><span>سرعت قبلی (کندتر)</span></li>
+        <li><kbd>Alt</kbd> + <kbd>0</kbd><span>بازگشت به سرعت عادی (۱×)</span></li>
+        <li><kbd>Esc</kbd><span>بستن پنل سرعت</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ۳ · حافظهٔ سرعت‌ها -->
+  <section class="card" id="sec-memory">
+    <div class="card-head">
+      <span class="num">۰۳</span>
+      <div>
+        <h2>حافظهٔ سرعتِ ویدیوها</h2>
+        <p class="card-sub">فقط شناسهٔ ویدیو و عدد سرعت — هیچ چیز دیگری ذخیره نمی‌شود.</p>
+      </div>
+    </div>
+    <div class="memory-row">
+      <div class="memory-stat">
+        <b id="perVideoCount">۰</b>
+        <span>ویدیو با سرعت ذخیره‌شده</span>
+      </div>
+      <button class="btn btn-ghost" id="clearMemory" type="button">پاک‌کردن حافظه</button>
+    </div>
+  </section>
+
+  <!-- ۴ · درباره -->
+  <section class="card" id="sec-about">
+    <div class="card-head">
+      <span class="num">۰۴</span>
+      <div>
+        <h2>محدودیت‌ها و حریم خصوصی</h2>
+        <p class="card-sub">چیزی را قایم نمی‌کنیم؛ همین‌جا نوشته شده.</p>
+      </div>
+    </div>
+    <ul class="honest-list">
+      <li>یوتیوب در منوی خودش تا ۲× را نشان می‌دهد؛ این اکستنشن همین سقف را از طریق پخش‌کنندهٔ خود کروم بالا می‌برد.</li>
+      <li>بالای ۲× صدا تند ولی قابل‌درک می‌ماند؛ بالای ۴× معمولاً درک گفتار سخت می‌شود، هرچند ویدیو بدون خطا پخش می‌شود.</li>
+      <li>هیچ داده‌ای از مرورگر خارج نمی‌شود؛ تنظیمات و حافظهٔ سرعت فقط در <code>chrome.storage.local</code> همین دستگاه است.</li>
+      <li>بدون حساب کاربری، بدون ثبت‌نام، بدون تبلیغات درون‌برنامه‌ای.</li>
+    </ul>
+    <div class="about-sign">
+      <p>ساختهٔ <b>امیر سیدی (Amir Seyedi)</b> · <span class="en">ARIAMIR — House of Brands</span></p>
+      <p class="about-links"><a class="foot-link" href="https://ariamir.ct.ws" target="_blank" rel="noopener">ariamir.ct.ws</a> · <a class="foot-link" href="https://t.me/ARIAMIR451" target="_blank" rel="noopener">تلگرام کاری @ARIAMIR451</a> · <a class="foot-link" href="https://t.me/ariamir_academy" target="_blank" rel="noopener">کانال اصلی @ariamir_academy</a></p>
+      <p class="about-note">«با اطمینان بساز. اعتماد در هر لایه.» — متن‌باز به مجوز MIT؛ کدش را بخوان و خیالت راحت باشد چه چیزی اجرا می‌شود.</p>
+    </div>
+  </section>
+
+  <div class="danger-zone">
+    <button class="btn btn-ghost danger" id="resetAll" type="button">بازنشانی همهٔ تنظیمات به پیش‌فرض</button>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <b>ARIAMIR <span>SPEED</span></b>
+      <small>نسخهٔ ۱٫۵٫۰ · آذر ۱۴۰۵ · <span class="en">Amir Seyedi · ARIAMIR</span></small>
+    </div>
+    <p class="foot-note">«ایران با ساختن بهتر می‌شود، نه با شعار.» · یک خانهٔ برند، نه یک محصول.</p>
+  </div>
+</footer>
+
+<!-- پاپ‌آپ عضویت کانال — فقط وقتی صفحهٔ تنظیمات در تب باز می‌شود -->
+<div class="join-modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinTitle" aria-hidden="true">
+  <div class="join-backdrop" data-join-close></div>
+  <div class="join-card">
+    <button class="join-close" type="button" data-join-close aria-label="بستن">×</button>
+    <div class="join-art">
+      <img src="academy-promo.jpg" alt="ARIAMIR ACADEMY — کانال اصلی آریامیر" width="1376" height="768">
+    </div>
+    <div class="join-body">
+      <span class="join-eyebrow"><span class="join-dot"></span> ARIAMIR ACADEMY · کانال اصلی</span>
+      <h2 class="join-title" id="joinTitle">به کانال اصلی آریامیر بپیوند</h2>
+      <p class="join-sub">ویدیوها، آموزش‌ها و تازه‌های آریامیر را آنجا پیدا می‌کنی. یک کلیک تا همراهی فاصله داری.</p>
+      <div class="join-actions">
+        <a class="join-cta" href="https://t.me/ariamir_academy" target="_blank" rel="noopener">
+          <span>عضویت در کانال</span>
+          <span class="join-handle en" dir="ltr">@ariamir_academy</span>
+        </a>
+        <button class="join-later" type="button" data-join-close>بعداً یادآوری کن</button>
+      </div>
+      <p class="join-note">این پیشنهاد را فقط هنگام باز کردن همین صفحهٔ تنظیمات می‌بینی.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="options.js"></script>
+</body>
+</html>

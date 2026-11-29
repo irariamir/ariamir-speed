@@ -1,0 +1,73 @@
+/* ==========================================================
+   ARIAMIR · Brand tokens & fonts — نسخهٔ ۲٫۳ (آذر ۱۴۰۵)
+   منبع: ARIAMIR-BrandBook-v2.3
+   قاعده‌ها: سبز برند فقط «سطح و تأکید» است؛ دکمهٔ اصلی در تیره
+   #3ECF8E با متن مشکی، در روشن #006239 با متن سفید.
+   ========================================================== */
+
+@font-face{
+  font-family:"Kalameh"; font-weight:500; font-display:swap;
+  src:url("../fonts/kalameh-500.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Kalameh"; font-weight:600; font-display:swap;
+  src:url("../fonts/kalameh-600.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Kalameh"; font-weight:700; font-display:swap;
+  src:url("../fonts/kalameh-700.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Kalameh"; font-weight:900; font-display:swap;
+  src:url("../fonts/kalameh-900.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IRANYekan"; font-weight:400; font-display:swap;
+  src:url("../fonts/iraniyekan-400.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IRANYekan"; font-weight:500; font-display:swap;
+  src:url("../fonts/iraniyekan-500.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IRANYekan"; font-weight:700; font-display:swap;
+  src:url("../fonts/iraniyekan-700.woff2") format("woff2");
+}
+
+:root{
+  --green:#3ECF8E;
+  --green-cta:#006239;
+  --green-deep:#15593B;
+  --green-bright:#72E3AD;
+  --green-link:#00C472;
+
+  --font-d:"Kalameh","IRANYekan",system-ui,sans-serif;   /* تیتر و شعار */
+  --font-b:"IRANYekan","Kalameh",system-ui,sans-serif;  /* متن */
+  --font-e:"Manrope","Inter",system-ui,sans-serif;      /* لاتین */
+  --font-c:ui-monospace,"Source Code Pro",monospace;    /* کد */
+
+  --r:12px;
+  --r-lg:18px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+[data-theme="dark"]{
+  --cta-bg:#3ECF8E; --cta-fg:#07130d;
+  --bg:#000000;
+  --s75:#0c0c0c; --s100:#121212; --s150:#171717;
+  --fg:#FAFAFA; --fg2:#B4B4B4; --fg3:#898989;
+  --bd:#2E2E2E; --bd2:#393939;
+  --chip:#171717;
+  --ok:#3ECF8E; --warn:#F5B759; --bad:#F87171;
+  --header-mark:url("../icons/mark-dark.png"); /* نشان C: تیره + AR سبز */
+}
+[data-theme="light"]{
+  --cta-bg:#006239; --cta-fg:#ffffff;
+  --bg:#ffffff;
+  --s75:#FAFAFA; --s100:#F4F4F4; --s150:#EDEDED;
+  --fg:#171717; --fg2:#525252; --fg3:#737373;
+  --bd:#E5E5E5; --bd2:#D4D4D4;
+  --chip:#F4F4F4;
+  --ok:#006239; --warn:#8A5A00; --bad:#B42318;
+  --header-mark:url("../icons/mark-green.png"); /* نشان A: قاب سبز + AR سفید */
+}

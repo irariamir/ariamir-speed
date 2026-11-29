@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "ARIAMIR Speed — سرعت فراتر از یوتیوب",
+  "short_name": "ARIAMIR Speed",
+  "version": "1.5.0",
+  "description": "سرعت پخش یوتیوب تا ۵ برابر (2.5× تا 5×)؛ رایگان، متن‌باز، بدون ارسال داده. YouTube plays faster — ARIAMIR Speed by ARIAMIR.",
+  "author": "Amir Seyedi · ARIAMIR — ariamir.ct.ws",
+  "homepage_url": "https://ariamir.ct.ws",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ARIAMIR Speed · سرعت یوتیوب"
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://m.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

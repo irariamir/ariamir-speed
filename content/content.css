@@ -1,0 +1,256 @@
+/* ==========================================================
+   ARIAMIR Speed — استایل دکمه و پنل داخل پلیر یوتیوب
+   تم پلیر دائماً تیره است؛ توکن‌های تیرهٔ برند استفاده می‌شود.
+   (فونت‌ها در CSS محتوا آدرس نسبی ندارند؛ لاتین Manrope/Inter با fallback)
+   ساختهٔ امیر سیدی (Amir Seyedi) · ARIAMIR — https://ariamir.ct.ws
+   ========================================================== */
+
+.ariamir-speed-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 32px !important;
+  min-width: 44px;
+  padding: 0 12px !important;
+  margin: auto 2px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #F1F1F1 !important;
+  font-family: "Manrope", "Inter", ui-monospace, monospace !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 1 !important;
+  transition: background 150ms cubic-bezier(.16,1,.3,1), color 150ms cubic-bezier(.16,1,.3,1);
+  outline: none;
+  vertical-align: middle;
+}
+.ariamir-speed-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+}
+.ariamir-speed-btn.is-fast { color: #3ECF8E !important; }
+.ariamir-speed-btn.is-fast:hover { background: rgba(62, 207, 142, 0.14) !important; }
+.ariamir-speed-btn:focus-visible {
+  outline: 2px solid #3ECF8E !important;
+  outline-offset: 1px !important;
+}
+
+/* ---------- پنل انتخاب سرعت — شبیه منوی سرعت بومی یوتیوب ---------- */
+
+.ariamir-panel {
+  position: absolute;
+  bottom: 64px;
+  inset-inline-end: 14px;
+  z-index: 3000;
+  width: 336px;
+  max-width: calc(100% - 28px);
+  box-sizing: border-box;
+  direction: rtl;
+  background: #212121;
+  border-radius: 20px;
+  padding: 10px 12px 14px;
+  color: #F1F1F1;
+  font-family: "IRANYekan", "Kalameh", system-ui, sans-serif;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(.16,1,.3,1), transform 180ms cubic-bezier(.16,1,.3,1);
+}
+.ariamir-panel.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.ariamir-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ariamir-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: #F1F1F1;
+  cursor: pointer;
+  transition: background 120ms linear;
+}
+.ariamir-back:hover { background: rgba(255, 255, 255, 0.09); }
+.ariamir-back:focus-visible { outline: 2px solid #3ECF8E; outline-offset: 1px; }
+
+.ariamir-panel-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #F1F1F1;
+  line-height: 1;
+}
+
+.ariamir-value {
+  text-align: center;
+  font-family: "Manrope", "Inter", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: #F1F1F1;
+  margin: 8px 0 12px;
+  user-select: none;
+}
+
+.ariamir-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px;
+}
+.ariamir-step {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #3A3A3A;
+  color: #F1F1F1;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 120ms linear;
+}
+.ariamir-step:hover { background: #4A4A4A; }
+.ariamir-step:focus-visible { outline: 2px solid #3ECF8E; outline-offset: 1px; }
+
+.ariamir-range {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3ECF8E var(--p, 16.67%), #3F3F3F var(--p, 16.67%));
+  outline: none;
+  cursor: pointer;
+}
+.ariamir-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.ariamir-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.ariamir-range:focus-visible { outline: 2px solid #3ECF8E; outline-offset: 5px; }
+
+.ariamir-chips {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+  direction: ltr; /* چینش اعداد لاتین */
+}
+.ariamir-chip {
+  height: 38px;
+  border-radius: 10px;
+  border: none;
+  background: #3A3A3A;
+  color: #F1F1F1;
+  font-family: "Manrope", "Inter", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 120ms linear, color 120ms linear, transform 120ms linear;
+}
+.ariamir-chip:hover { background: #4A4A4A; transform: translateY(-1px); }
+.ariamir-chip.is-active {
+  background: #3ECF8E;
+  color: #07130d; /* قاعدهٔ برند: روی سبز برند، متن مشکی */
+}
+.ariamir-chip:focus-visible { outline: 2px solid #3ECF8E; outline-offset: 1px; }
+
+.ariamir-normal {
+  margin-top: 12px;
+  font-size: 10.5px;
+  color: #9AA0A6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ariamir-speed-btn,
+  .ariamir-chip,
+  .ariamir-panel,
+  .ariamir-back,
+  .ariamir-step,
+  .ariamir-range { transition: none !important; }
+}
+
+/* ---------- دکمهٔ شناور جایگزین (وقتی ظرف کنترل پیدا نشود) ---------- */
+.ariamir-speed-fab {
+  position: absolute;
+  bottom: 58px; /* بالای نوار کنترل */
+  right: 14px;
+  z-index: 2500;
+  height: 36px;
+  min-width: 52px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #2E2E2E;
+  background: rgba(12, 12, 12, 0.72);
+  color: #F1F1F1;
+  font-family: "Manrope", "Inter", ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color 150ms cubic-bezier(.16,1,.3,1), color 150ms cubic-bezier(.16,1,.3,1);
+}
+.ariamir-speed-fab.is-fast { color: #3ECF8E; }
+.ariamir-speed-fab:hover { border-color: #3ECF8E; color: #72E3AD; }
+.ariamir-speed-fab:focus-visible { outline: 2px solid #3ECF8E; outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ariamir-speed-fab { transition: none; }
+}
+
+/* ---------- دیباگ ریبون (فقط با ?ariamir-debug=1) ---------- */
+.ariamir-debug-badge {
+  position: absolute;
+  top: 56px;
+  left: 10px;
+  z-index: 9999;
+  font-family: ui-monospace, "Source Code Pro", monospace;
+  font-size: 10px;
+  direction: ltr;
+  background: rgba(0, 0, 0, 0.85);
+  color: #3ECF8E;
+  border: 1px solid #2E2E2E;
+  border-radius: 6px;
+  padding: 3px 8px;
+  max-width: 92%;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
