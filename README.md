@@ -11,6 +11,7 @@
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3ECF8E)](LICENSE)
 [![Zero network requests](https://img.shields.io/badge/network-zero%20requests-3ECF8E)](SECURITY.md)
+[![CI](https://github.com/irariamir/ariamir-speed/actions/workflows/ci.yml/badge.svg)](https://github.com/irariamir/ariamir-speed/actions/workflows/ci.yml)
 
 [**دانلود آخرین نسخه**](https://github.com/irariamir/ariamir-speed/releases/latest) · [گزارش باگ](https://github.com/irariamir/ariamir-speed/issues) · [سایت آریامیر](https://ariamir.ct.ws)
 

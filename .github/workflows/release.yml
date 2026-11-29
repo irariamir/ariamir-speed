@@ -1,0 +1,65 @@
+name: Release
+
+# انتشار خودکار: با پوش تگ v* یا اجرای دستی،
+# فایل zip افزونه ساخته می‌شود و یک Release با این فایل منتشر/به‌روز می‌شود.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to (re)build the release for (e.g. v1.5.0)'
+        required: true
+        default: 'v1.5.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve tag
+        id: tag
+        run: echo "name=${{ inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.name }}
+
+      - name: Validate
+        run: |
+          set -e
+          python3 -m json.tool manifest.json > /dev/null
+          for f in background.js content/content.js popup/popup.js options/options.js; do
+            node --check "$f"
+          done
+          VER="$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")"
+          TAG="${{ steps.tag.outputs.name }}"
+          if [ "${TAG#v}" != "$VER" ]; then
+            echo "::error::tag $TAG does not match manifest version $VER"
+            exit 1
+          fi
+
+      - name: Build extension zip
+        id: build
+        run: |
+          set -e
+          VER="${{ steps.tag.outputs.name }}"
+          mkdir -p dist
+          cd "$GITHUB_WORKSPACE"
+          zip -r "dist/ariamir-speed-${VER}.zip" \
+            manifest.json background.js LICENSE README.md CHANGELOG.md \
+            content popup options shared fonts icons
+          ls -la dist
+
+      - name: Create GitHub Release with the zip
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: ARIAMIR Speed ${{ steps.tag.outputs.name }}
+          generate_release_notes: true
+          files: dist/ariamir-speed-${{ steps.tag.outputs.name }}.zip
+          fail_on_unmatched_files: true

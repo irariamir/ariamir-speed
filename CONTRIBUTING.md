@@ -50,6 +50,20 @@ docs: شفاف‌سازی مراحل نصب در README
 
 <div dir="rtl">
 
+## روند انتشار (مخصوص نگه‌دارندهٔ پروژه)
+
+۱. نسخه را هم‌زمان در `manifest.json`، فوتر پاپ‌آپ (`popup/popup.html`) و فوتر تنظیمات (`options/options.html`) بالا ببرید و `CHANGELOG.md` را کامل کنید.
+۲. تغییرات را push کنید.
+۳. تگ بزنید و push کنید:
+
+```bash
+git tag -a vX.Y.Z -m "ARIAMIR Speed vX.Y.Z"
+git push origin vX.Y.Z
+```
+
+۴. اکشن **Release** به‌طور خودکار: JSON/JS را اعتبارسنجی می‌کند، `ariamir-speed-vX.Y.Z.zip` (فقط فایل‌های لازم برای اجرای افزونه) را می‌سازد و یک Release با همان فایل منتشر می‌کند. اگر خواستید دوباره بسازید: تب **Actions** ← **Release** ← **Run workflow** ← تگ را وارد کنید.
+۵. هیچ‌وقت فایل zip را داخل خودِ ریپو commit نکنید (در `.gitignore` است).
+
 ## قاعدهٔ طلایی
 
 > «ایران با ساختن بهتر می‌شود، نه با شعار.»

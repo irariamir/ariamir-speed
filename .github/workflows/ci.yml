@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate manifest.json
+        run: python3 -m json.tool manifest.json > /dev/null
+
+      - name: Syntax-check JavaScript
+        run: |
+          set -e
+          for f in background.js content/content.js popup/popup.js options/options.js; do
+            echo "checking $f"
+            node --check "$f"
+          done
+
+      - name: Required files present
+        run: |
+          set -e
+          for f in manifest.json README.md LICENSE CHANGELOG.md \
+                   icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png \
+                   fonts/kalameh-700.woff2 fonts/iraniyekan-400.woff2; do
+            test -f "$f" || { echo "missing: $f"; exit 1; }
+          done
+
+      - name: No network calls in extension code
+        run: |
+          set -e
+          if grep -RnE "fetch\(|XMLHttpRequest|sendBeacon|WebSocket|importScripts|eval\(" \
+               background.js content popup options shared; then
+            echo "::error::network/eval call found in extension code"
+            exit 1
+          fi
+          echo "clean: no network or eval usage"
